@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paul K. Murani | Data Engineering Portfolio</title>
+  <!-- Google Fonts: Inter for clean, system-level readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      
+      /* Subtle, professional light color palette */
+      --blue-accent: #2563eb;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      
+      --green-accent: #16a34a;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      
+      --amber-accent: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      
+      --border-color: #e2e8f0;
+      --max-width: 960px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      max-width: var(--max-width);
+      margin: 60px auto 40px auto;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 30px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: flex-start;
+      align-items: baseline;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+    }
+
+    .title-badge {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--blue-accent);
+      background-color: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+
+    .contact-links {
+      margin-top: 15px;
+      display: flex;
+      gap: 15px;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .contact-links a:hover {
+      color: var(--blue-accent);
+    }
+
+    .contact-links span {
+      color: var(--border-color);
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto 80px auto;
+    }
+
+    .introduction {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      max-width: 800px;
+      line-height: 1.7;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-left: 4px solid var(--border-color);
+      padding-left: 12px;
+    }
+
+    /* SKILLS LIST */
+    .skills-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 50px;
+    }
+
+    .skill-badge {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    /* PROJECT CONTAINER */
+    .project {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .project-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tool-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .tool-tag.green {
+      background-color: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-accent);
+    }
+
+    .tool-tag.blue {
+      background-color: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-accent);
+    }
+
+    /* THREE-COLUMN PROJECT GRID */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .project-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid-col {
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+    }
+
+    .grid-col h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .grid-col p {
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .col-problem {
+      background-color: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--text-main);
+    }
+    
+    .col-problem h3 {
+      color: var(--amber-accent);
+    }
+
+    .col-architecture {
+      background-color: var(--blue-bg);
+      border-color: var(--blue-border);
+      color: var(--text-main);
+    }
+    
+    .col-architecture h3 {
+      color: var(--blue-accent);
+    }
+
+    .col-outcome {
+      background-color: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--text-main);
+    }
+    
+    .col-outcome h3 {
+      color: var(--green-accent);
+    }
+
+    .col-outcome ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      color: var(--text-muted);
+    }
+
+    .col-outcome li {
+      margin-bottom: 6px;
+    }
+
+    .demonstrates {
+      margin-top: 15px;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--text-light);
+      border-top: 1px dashed var(--border-color);
+      padding-top: 10px;
+    }
+
+    footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 0;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <h1>Paul K. Murani</h1>
+      <span class="title-badge">Data Infrastructure Engineer</span>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:paulmurani@gmail.com">paulmurani@gmail.com</a>
+      <span>|</span>
+      <a href="https://www.linkedin.com/in/paul-murani" target="_blank" rel="noopener noreferrer">linkedin.com/in/paul-murani</a>
+      <span>|</span>
+      <a href="https://github.com/Paul-kuria" target="_blank" rel="noopener noreferrer">github.com/Paul-kuria</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="introduction">
+      Backend Systems & Data Infrastructure Engineer with 5+ years of experience designing, deploying, and maintaining high-throughput ingestion pipelines, self-healing remote systems, and containerized cloud data architectures. Focused on pipeline reliability, database query performance tuning, and clean-code engineering.
+    </section>
+
+    <h2 class="section-title">Core Technologies</h2>
+    <section class="skills-summary">
+      <span class="skill-badge">Python</span>
+      <span class="skill-badge">SQL (PostgreSQL, MySQL, SQLite)</span>
+      <span class="skill-badge">Apache Spark (PySpark)</span>
+      <span class="skill-badge">Apache Kafka</span>
+      <span class="skill-badge">DuckDB</span>
+      <span class="skill-badge">AWS (S3, Lambda, Athena, DynamoDB, EventBridge)</span>
+      <span class="skill-badge">Terraform (IaC)</span>
+      <span class="skill-badge">Docker & Docker Compose</span>
+      <span class="skill-badge">Linux (Ubuntu/Debian)</span>
+      <span class="skill-badge">Ansible</span>
+      <span class="skill-badge">Bash Scripting</span>
+      <span class="skill-badge">Streamlit</span>
+    </section>
+
+    <h2 class="section-title">Data Architecture Projects</h2>
+
+    <!-- PROJECT 1 -->
+    <section class="project">
+      <div class="project-header">
+        <h3 class="project-title">Multi-Tenant Supply Chain Data Lake</h3>
+        <div class="project-tools">
+          <span class="tool-tag blue">Python</span>
+          <span class="tool-tag blue">Pandas</span>
+          <span class="tool-tag blue">DuckDB</span>
+          <span class="tool-tag blue">Medallion</span>
+          <span class="tool-tag blue">Streamlit</span>
+        </div>
+      </div>
+      
+      <div class="project-grid">
+        <div class="grid-col col-problem">
+          <h3>The Problem</h3>
+          <p>A logistics network was receiving highly unstructured, manual Excel sales ledgers from dozens of distinct vendors, alongside production data siloed in an external API. Downstream analytics teams were paralyzed by schema drift, duplicate columns, missing dates, and currency mismatches.</p>
+        </div>
+        <div class="grid-col col-architecture">
+          <h3>The Architecture</h3>
+          <p><strong>Bronze:</strong> Ingested raw Excel files via layout-hunting algorithms that dynamically bypassed floating headers and stripped corrupted columns. Built an asynchronous API client with pagination to extract production data without rate-limiting constraints.<br><br>
+          <strong>Silver:</strong> Applied dynamic fuzzy-matching algorithms to standardize SKU nomenclature, generated pseudo-IDs for missing data, and aggregated ledgers into standardized weekly batches.<br><br>
+          <strong>Gold:</strong> Engineered a mathematically strict Data Contract. Handled complex many-to-one merges to broadcast macro-production metrics without double-counting revenue.</p>
+        </div>
+        <div class="grid-col col-outcome">
+          <h3>The Outcome</h3>
+          <p>Replaced 10+ hours of manual weekly Excel reconciliation with a single-command CLI orchestrator. Delivered an automated, interactive Streamlit financial dashboard unifying production, logistics, and sales metrics in a single database location.</p>
+          <div class="demonstrates">
+            Demonstrates: Advanced Python data manipulation, Data Contract validation, mapping dirty real-world datasets, and Medallion pipeline design.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 2 -->
+    <section class="project">
+      <div class="project-header">
+        <h3 class="project-title">Fleet Telematics Data Lake for Fuel Efficiency</h3>
+        <div class="project-tools">
+          <span class="tool-tag green">Apache Kafka</span>
+          <span class="tool-tag green">Apache Spark</span>
+          <span class="tool-tag green">AWS S3</span>
+          <span class="tool-tag green">AWS Athena</span>
+          <span class="tool-tag green">Docker</span>
+        </div>
+      </div>
+      
+      <div class="project-grid">
+        <div class="grid-col col-problem">
+          <h3>The Problem</h3>
+          <p>Remote edge devices operating in low-connectivity environments were generating high-velocity telemetry data. Frequent network blackouts caused massive data backlogs, resulting in dropped packets, duplicated records upon reconnection, and overloaded downstream operational databases.</p>
+        </div>
+        <div class="grid-col col-architecture">
+          <h3>The Architecture</h3>
+          <p>Engineered a reliable, distributed, decoupled streaming architecture. Deployed lightweight edge-node buffers to spool data locally during outages. Implemented an Apache Kafka message broker to decouple data ingestion from data processing, ensuring high-throughput writes capable of absorbing post-blackout data spikes. Built PySpark structured streaming jobs to consume Kafka topics, perform deduplication, apply schema validation, and partition data into compressed Parquet files in AWS S3.</p>
+        </div>
+        <div class="grid-col col-outcome">
+          <h3>The Outcome</h3>
+          <p>Achieved zero data loss across 100+ remote endpoints despite network degradation. Reduced cloud storage costs by 60% via Parquet columnar compression, and enabled sub-second SQL querying of terabytes of telemetry data via AWS Athena.</p>
+          <div class="demonstrates">
+            Demonstrates: Distributed systems thinking, streaming data architecture, cloud infrastructure (AWS), containerization (Docker), and handling high-velocity data.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 3 -->
+    <section class="project">
+      <div class="project-header">
+        <h3 class="project-title">Serverless Environmental Data Aggregator</h3>
+        <div class="project-tools">
+          <span class="tool-tag blue">AWS Lambda</span>
+          <span class="tool-tag blue">DynamoDB</span>
+          <span class="tool-tag blue">PostgreSQL</span>
+          <span class="tool-tag blue">Python</span>
+          <span class="tool-tag blue">APIs</span>
+        </div>
+      </div>
+      
+      <div class="project-grid">
+        <div class="grid-col col-problem">
+          <h3>The Problem</h3>
+          <p>Internal routing and prediction algorithms required real-time environmental data from multiple fragmented 3rd-party weather APIs. These APIs had different JSON schemas, strict rate limits, and frequent downtime, causing downstream prediction processes to fail.</p>
+        </div>
+        <div class="grid-col col-architecture">
+          <h3>The Architecture</h3>
+          <p>Designed a highly available, serverless ingestion engine. Configured AWS EventBridge to trigger Python-based AWS Lambdas on a distributed cron schedule. Engineered exponential backoff and retry logic to handle 3rd-party API throttling. Used DynamoDB as a high-speed, transient cache to store raw JSON payloads immediately upon receipt, preventing data loss. Built a secondary downstream processor to normalize heterogeneous JSON into a unified relational schema, performing upserts into PostgreSQL.</p>
+        </div>
+        <div class="grid-col col-outcome">
+          <h3>The Outcome</h3>
+          <p>Abstracted external API volatility away from internal data scientists. Delivered a unified, 99.99% available Postgres table that guaranteed clean environmental data for downstream predictive modeling.</p>
+          <div class="demonstrates">
+            Demonstrates: Serverless cloud architecture, API integration, microservices decoupling, NoSQL-to-SQL transformation, and operational resilience.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Paul K. Murani &copy; 2026. Designed for backend engineering integrity.</p>
+  </footer>
+
+</body>
+</html>
