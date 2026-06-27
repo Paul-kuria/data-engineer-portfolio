@@ -925,6 +925,45 @@
         <!-- PROJECT 1 -->
         <div class="project-card">
           <div class="proj-vector-header">
+            <!-- Inline SVG representing Streaming Pipeline -->
+            <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="50" r="16" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="30" y="53" font-size="8" font-family="sans-serif" font-weight="bold" fill="#475569" text-anchor="middle">EDGE</text>
+              <line x1="46" y1="50" x2="70" y2="50" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="70" y="30" width="45" height="40" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+              <text x="92" y="48" font-size="8" font-family="sans-serif" font-weight="bold" fill="#1e40af" text-anchor="middle">KAFKA</text>
+              <text x="92" y="58" font-size="6" font-family="sans-serif" fill="#475569" text-anchor="middle">Buffer / Queue</text>
+              <line x1="115" y1="50" x2="140" y2="50" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="140" y="25" width="45" height="50" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+              <text x="162" y="46" font-size="8" font-family="sans-serif" font-weight="bold" fill="#15803d" text-anchor="middle">SPARK</text>
+              <text x="162" y="56" font-size="6" font-family="sans-serif" fill="#475569" text-anchor="middle">Streaming</text>
+              <text x="162" y="66" font-size="6" font-family="sans-serif" fill="#475569" text-anchor="middle">Deduplicate</text>
+              <line x1="185" y1="50" x2="205" y2="50" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="205" y="35" width="25" height="30" rx="2" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+              <text x="217" y="53" font-size="8" font-family="sans-serif" font-weight="bold" fill="#1e40af" text-anchor="middle">S3</text>
+            </svg>
+          </div>
+          <div class="proj-content">
+            <div class="proj-tags">
+              <span class="proj-tag">Kafka</span>
+              <span class="proj-tag">Spark</span>
+              <span class="proj-tag">Docker</span>
+              <span class="proj-tag">AWS Athena</span>
+            </div>
+            <h3 class="proj-title">Fleet Telematics Data Lake</h3>
+            <p class="proj-summary">Engineered decoupled telemetry spools to process massive telemetry payloads from remote, low-connectivity devices.</p>
+            <ul class="proj-bullets">
+              <li class="problem"><strong>Problem:</strong> Connectivity outages caused telemetry data backlogs, resulting in packet drops and db locking.</li>
+              <li class="architecture"><strong>Architecture:</strong> Implemented local edge buffers, structured a Kafka broker to absorb ingestion spikes, and configured PySpark stream jobs to write partitioned Parquet.</li>
+              <li class="outcome"><strong>Outcome:</strong> Achieved zero data loss across 100+ endpoints while reducing S3 storage costs by 60%.</li>
+            </ul>
+            <a href="https://github.com/Paul-kuria/edge_telemetry_engine" class="proj-link">Read Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="project-card">
+          <div class="proj-vector-header">
             <!-- Inline SVG representing Medallion Ingestion Flow -->
             <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">
               <rect x="10" y="35" width="40" height="30" rx="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
@@ -963,44 +1002,7 @@
           </div>
         </div>
 
-        <!-- PROJECT 2 -->
-        <div class="project-card">
-          <div class="proj-vector-header">
-            <!-- Inline SVG representing Streaming Pipeline -->
-            <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="30" cy="50" r="16" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
-              <text x="30" y="53" font-size="8" font-family="sans-serif" font-weight="bold" fill="#475569" text-anchor="middle">EDGE</text>
-              <line x1="46" y1="50" x2="70" y2="50" stroke="#94a3b8" stroke-width="2"/>
-              <rect x="70" y="30" width="45" height="40" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
-              <text x="92" y="48" font-size="8" font-family="sans-serif" font-weight="bold" fill="#1e40af" text-anchor="middle">KAFKA</text>
-              <text x="92" y="58" font-size="6" font-family="sans-serif" fill="#475569" text-anchor="middle">Buffer / Queue</text>
-              <line x1="115" y1="50" x2="140" y2="50" stroke="#94a3b8" stroke-width="2"/>
-              <rect x="140" y="25" width="45" height="50" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
-              <text x="162" y="46" font-size="8" font-family="sans-serif" font-weight="bold" fill="#15803d" text-anchor="middle">SPARK</text>
-              <text x="162" y="56" font-size="6" font-family="sans-serif" fill="#475569" text-anchor="middle">Streaming</text>
-              <text x="162" y="66" font-size="6" font-family="sans-serif" fill="#475569" text-anchor="middle">Deduplicate</text>
-              <line x1="185" y1="50" x2="205" y2="50" stroke="#94a3b8" stroke-width="2"/>
-              <rect x="205" y="35" width="25" height="30" rx="2" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
-              <text x="217" y="53" font-size="8" font-family="sans-serif" font-weight="bold" fill="#1e40af" text-anchor="middle">S3</text>
-            </svg>
-          </div>
-          <div class="proj-content">
-            <div class="proj-tags">
-              <span class="proj-tag">Kafka</span>
-              <span class="proj-tag">Spark</span>
-              <span class="proj-tag">Docker</span>
-              <span class="proj-tag">AWS Athena</span>
-            </div>
-            <h3 class="proj-title">Fleet Telematics Data Lake</h3>
-            <p class="proj-summary">Engineered decoupled telemetry spools to process massive telemetry payloads from remote, low-connectivity devices.</p>
-            <ul class="proj-bullets">
-              <li class="problem"><strong>Problem:</strong> Connectivity outages caused telemetry data backlogs, resulting in packet drops and db locking.</li>
-              <li class="architecture"><strong>Architecture:</strong> Implemented local edge buffers, structured a Kafka broker to absorb ingestion spikes, and configured PySpark stream jobs to write partitioned Parquet.</li>
-              <li class="outcome"><strong>Outcome:</strong> Achieved zero data loss across 100+ endpoints while reducing S3 storage costs by 60%.</li>
-            </ul>
-            <a href="https://github.com/Paul-kuria/edge_telemetry_engine" class="proj-link">Read Details &rarr;</a>
-          </div>
-        </div>
+        
 
         <!-- PROJECT 3 -->
         <div class="project-card">
